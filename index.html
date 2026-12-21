@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>300 Programs in C — Practice Tracker</title>
+<meta name="description" content="Track your way through 300 C programs, from Hello World to mini shells and sockets. Progress is saved in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317203a'/%3E%3Ctext x='16' y='23' font-size='20' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23e39b1b'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@500&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:rgba(255,255,255,.05);--surf:rgba(10,12,20,.62);--ink:#eef1fb;--mute:#a4adc8;--line:rgba(255,255,255,.14);--hero:rgba(20,26,52,.72);--amber:#fbbc04;--L:64%;--ff:'Public Sans',system-ui,sans-serif;--fh:'Bricolage Grotesque','Public Sans',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 var(--ff);color:var(--ink);padding:clamp(1rem,4vw,2.5rem);max-width:1080px;margin:0 auto}
+html{background:#000;color-scheme:dark}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1{font:700 clamp(26px,5vw,38px)/1.1 var(--fh);letter-spacing:-.02em}
+.sub{color:var(--mute);margin:.5rem 0 1.5rem}.sub b{color:var(--ink)}
+.streak{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:-.75rem 0 1.5rem;font-size:13px;color:var(--mute)}
+.st{border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem;background:var(--surf)}.st b{color:var(--ink);font-family:var(--fm);font-weight:500}
+.st.on{border-color:var(--amber)}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000;pointer-events:none}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.42}
+.aurora i:nth-child(1){background:#4285f4;left:-15vmax;bottom:-32vmax;animation:d1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:#ea4335;left:22vw;bottom:-40vmax;opacity:.34;animation:d2 28s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:#fbbc04;right:12vw;bottom:-42vmax;opacity:.3;animation:d3 25s ease-in-out infinite alternate}
+.aurora i:nth-child(4){background:#34a853;right:-15vmax;bottom:-30vmax;animation:d4 31s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(38vw,-14vh) scale(1.25)}}
+@keyframes d2{to{transform:translate(-30vw,-18vh) scale(.9)}}
+@keyframes d3{to{transform:translate(-35vw,-10vh) scale(1.3)}}
+@keyframes d4{to{transform:translate(-40vw,-16vh) scale(1.15)}}
+.lv,.st,.seg,#q,.fb button,.next{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.next{background:var(--hero);color:#fff;border-radius:14px;padding:1.25rem 1.5rem;display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.5rem}
+.next small{display:block;opacity:.7;font-size:13px}
+.next h2{font:700 clamp(20px,4vw,28px)/1.2 var(--fh);margin:.2rem 0}
+.go{background:var(--amber);color:#1b1500;border:0;border-radius:10px;padding:.7rem 1.3rem;font-weight:600}
+.go:hover{filter:brightness(1.08)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px;margin-bottom:1.5rem}
+.m{aspect-ratio:1;border-radius:3px;border:1.5px solid hsl(var(--h) 40% var(--L)/.45);background:transparent;padding:0}
+.m.d{background:hsl(var(--h) 55% var(--L));border-color:transparent}
+.m.c{border-color:var(--amber);background:var(--amber)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+#q{flex:1;min-width:200px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surf)}
+.seg button{border:0;background:none;padding:.6rem 1rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:#000}
+.lv{--c:hsl(var(--h) 55% var(--L));margin-bottom:.75rem;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px}
+.lh{display:grid;grid-template-columns:1fr auto 90px 14px;gap:.9rem;align-items:center;width:100%;background:none;border:0;padding:.85rem 1rem;text-align:left}
+.lt b{display:block;font:700 16px var(--fh)}.lt small{color:var(--mute);font-size:13px}
+.lm{font:500 13px var(--fm);color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.chev{width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.lh[aria-expanded=false] .chev{transform:rotate(-45deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;padding:0 1rem 1rem}
+.it{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:left}
+.it:hover{border-color:var(--c)}
+.n{font:500 12px var(--fm);color:var(--mute);min-width:2.2em}
+.t{flex:1;font-size:14px;line-height:1.3}
+.ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:transparent}
+.it.done{border-color:var(--c)}.it.done .t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.it.done .ck{background:var(--c);border-color:var(--c);color:#fff}.it.done .ck:after{content:"✓"}
+.it.cur{border:2px solid var(--amber)}.it.cur .ck{border-color:var(--amber)}
+.flash{animation:fl 1.2s}@keyframes fl{30%{box-shadow:0 0 0 5px var(--amber)}}
+.empty{color:var(--mute);padding:2rem 0;text-align:center}
+footer{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer p{margin-bottom:.75rem;max-width:60ch}
+.fb{display:flex;gap:.5rem;flex-wrap:wrap}
+.fb button{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:.45rem .9rem;font-size:13px}
+.fb .dn{color:#c0392b}
+@media(max-width:560px){.lh{grid-template-columns:1fr auto 14px}.bar{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h1>300 programs in C</h1>
+<p class="sub" id="sub"></p>
+<div class="streak" id="streak"></div>
+<section class="next" id="next" aria-live="polite"></section>
+<div class="map" id="map" role="group" aria-label="Map of all 300 programs. Select one to jump to it."></div>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search by name or number" aria-label="Search programs">
+  <div class="seg" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button><button data-f="todo" aria-pressed="false">To do</button><button data-f="done" aria-pressed="false">Done</button>
+  </div>
+</div>
+<main id="cont"></main>
+<footer>
+  <p>Progress is saved in this browser only. Export a backup to keep it safe or to move it to another device.</p>
+  <div class="fb"><button id="exp">Export progress</button><button id="imp">Import progress</button><button id="rst" class="dn">Reset all</button></div>
+  <input type="file" id="file" accept="application/json" hidden>
+</footer>
+<script>
+const LEVELS = [
+  {cls:"lv1", label:"Level 1 — Absolute basics", sub:"Variables, operators, if/else, switch", programs:[
+    "Hello World","Print your name","Print multiple lines","Add two integers","Subtract two numbers",
+    "Multiply two numbers","Divide two numbers","Modulus operator demo","Integer vs float division","Size of data types (sizeof)",
+    "Area of rectangle","Area of circle","Area of triangle","Perimeter of rectangle","Celsius to Fahrenheit",
+    "Fahrenheit to Celsius","Swap two variables","Swap without temp variable","Simple interest","Compound interest",
+    "Odd or even","Positive, negative or zero","Largest of two numbers","Largest of three numbers","Simple calculator (+−×÷)",
+    "Leap year check","Grade calculator","BMI calculator","Days in a month (switch)","Vowel or consonant check",
+    "Character type check (digit/alpha)","ASCII value of character","Electricity bill calculator","Ternary operator demo"
+  ]},
+  {cls:"lv2", label:"Level 2 — Loops & number programs", sub:"for, while, do-while, number theory", programs:[
+    "Print 1 to N","Print N to 1 (reverse)","Sum of 1 to N","Sum of even numbers 1 to N","Sum of odd numbers 1 to N",
+    "Multiplication table","Factorial of N","Fibonacci series","Sum of digits","Reverse a number",
+    "Count digits in a number","Palindrome number check","Armstrong number check","Perfect number check","Strong number check",
+    "Prime number check","All primes up to N (Sieve)","GCD of two numbers","LCM of two numbers","Power of a number (x^n)",
+    "FizzBuzz","Collatz conjecture","Harshad number check","Count even/odd in range","Print prime factors of N",
+    "Binary to decimal (loop)","Decimal to binary (loop)","Decimal to octal","Decimal to hexadecimal","Number guessing game"
+  ]},
+  {cls:"lv3", label:"Level 3 — Patterns", sub:"Nested loops, star and number patterns", programs:[
+    "Star — right triangle","Star — inverted triangle","Star — pyramid","Star — diamond","Number triangle pattern",
+    "Floyd's triangle","Pascal's triangle","Hollow square pattern","Butterfly pattern","Alphabet pyramid"
+  ]},
+  {cls:"lv4", label:"Level 4 — Bitwise operations", sub:"Bit manipulation, binary tricks", programs:[
+    "Bitwise AND / OR / XOR demo","Bit shifts (left and right)","Set a bit","Clear a bit","Toggle a bit",
+    "Count set bits (Brian Kernighan)","Check power of 2","Reverse bits of a number","XOR swap two numbers","Bit masking demo",
+    "Gray code conversion","Bitwise addition (no + operator)","Find odd one out (XOR)","Rotate bits left","Rotate bits right"
+  ]},
+  {cls:"lv5", label:"Level 5 — Functions & recursion", sub:"User-defined functions, pass by reference, recursion", programs:[
+    "Add using function","Swap using function (pointers)","Prime check using function","Factorial using function","Factorial using recursion",
+    "Fibonacci using recursion","Power using recursion","GCD using recursion","Sum of digits using recursion","Reverse number using recursion",
+    "Binary search using recursion","Tower of Hanoi","Palindrome check using recursion","Multiply without * (recursion)","nCr combinations",
+    "nPr permutations","Ackermann function","Multiple return values (struct)","Variadic function (sum of N nums)","Tail recursion demo",
+    "Mutual recursion (even/odd)","Static variable in function","Global vs local variable demo","Memoized Fibonacci","Inline function with macros"
+  ]},
+  {cls:"lv6", label:"Level 6 — Arrays", sub:"1D/2D arrays, searching, sorting, matrix operations", programs:[
+    "Input and print array","Sum and average of array","Max and min in array","Reverse an array","Second largest in array",
+    "Linear search","Binary search","Bubble sort","Selection sort","Insertion sort",
+    "Count occurrences of element","Remove duplicates","Merge two sorted arrays","Rotate array left by K","Frequency of each element",
+    "Union of two arrays","Intersection of two arrays","Move zeros to end","Leaders in an array","Max subarray sum (Kadane's)",
+    "Two sum problem","2D array input and print","Matrix addition","Matrix multiplication","Transpose of matrix",
+    "Diagonal sum of matrix","Spiral print of matrix","Identity matrix check","Magic square check","Sparse matrix representation"
+  ]},
+  {cls:"lv7", label:"Level 7 — Strings", sub:"Character arrays, string functions, ciphers", programs:[
+    "String length (manual)","String copy (manual)","String concatenation (manual)","String comparison (manual)","Reverse a string",
+    "Palindrome string check","Count vowels and consonants","Count words in string","Remove spaces from string","String to uppercase/lowercase",
+    "Check anagram","Find substring in string","Replace character in string","Sort array of strings","Count character frequency",
+    "Longest word in sentence","Remove duplicate characters","Check pangram","Caesar cipher","Run-length encoding",
+    "Reverse words in a sentence","Check balanced parentheses (string)","Convert string to integer (atoi)","String tokenizer (strtok)","Title case conversion"
+  ]},
+  {cls:"lv8", label:"Level 8 — Pointers & memory", sub:"Pointers, dynamic memory, function pointers", programs:[
+    "Pointer basics — address & value","Pointer arithmetic","Swap using pointers","Array traversal using pointer","String using char pointer",
+    "String reverse using pointers","Pointer to pointer","Array of pointers","Dynamic array with malloc","Dynamic array with calloc",
+    "Resize array with realloc","Memory leak demo and fix","2D dynamic array (malloc)","NULL pointer check","Pointer to const vs const pointer",
+    "memcpy and memmove demo","Function pointer basics","Callback with function pointer","Array of function pointers","Generic swap (void*)",
+    "qsort with custom comparator","bsearch in stdlib","Command-line arguments (argc/argv)"
+  ]},
+  {cls:"lv9", label:"Level 9 — Structures, unions & files", sub:"Structs, unions, enums, file I/O, preprocessor", programs:[
+    "Struct basics — define and use","Struct with function","Array of structs","Pointer to struct","Nested struct",
+    "typedef with struct","Union demo","Enum usage","Bit fields in struct","Struct padding demo",
+    "Write to file (fprintf)","Read from file (fscanf)","Append to file","Copy file contents","Count lines in file",
+    "Word frequency from file","Binary file write (fwrite)","Binary file read (fread)","Random access in file (fseek)","Student records to file",
+    "Preprocessor macros (#define)","Conditional compilation (#ifdef)","Header file and guard demo","extern keyword demo","assert.h and errno.h"
+  ]},
+  {cls:"lv10", label:"Level 10 — Linked lists, stacks & queues", sub:"Dynamic data structures, classic ADTs", programs:[
+    "Singly linked list (insert)","Linked list (delete node)","Reverse a linked list","Search in linked list","Doubly linked list",
+    "Circular linked list","Detect loop in linked list (Floyd)","Middle of linked list","Merge two sorted linked lists","Sort a linked list",
+    "Stack using array","Stack using linked list","Queue using array","Queue using linked list","Circular queue",
+    "Deque implementation","Stack — balanced parentheses","Stack — infix to postfix","Stack — evaluate postfix","Priority queue (min-heap)"
+  ]},
+  {cls:"lv11", label:"Level 11 — Trees & graphs", sub:"Binary trees, BST, BFS/DFS, shortest paths", programs:[
+    "Binary tree insert","Inorder traversal","Preorder traversal","Postorder traversal","Tree height",
+    "Count leaf nodes","Mirror a tree","Level-order traversal (BFS)","Binary search tree (insert/search)","BST deletion",
+    "Graph — adjacency matrix","Graph — adjacency list","BFS traversal","DFS traversal","Detect cycle in undirected graph",
+    "Topological sort","Dijkstra's shortest path","Bellman-Ford","Floyd-Warshall all-pairs","Minimum spanning tree (Kruskal)"
+  ]},
+  {cls:"lv12", label:"Level 12 — Advanced data structures", sub:"Hash tables, tries, segment trees, sorting algorithms", programs:[
+    "Hash table (chaining)","Hash table (open addressing)","Trie (insert and search)","Disjoint set (union-find)","Segment tree (range sum)",
+    "Fenwick / BIT tree","LRU cache","Merge sort","Quick sort","Heap sort",
+    "Counting sort","Radix sort","Shell sort"
+  ]},
+  {cls:"lv13", label:"Level 13 — Dynamic programming & backtracking", sub:"Memoization, tabulation, constraint solving", programs:[
+    "0/1 Knapsack (DP)","Longest common subsequence (DP)","Longest increasing subsequence (DP)","Coin change (DP)","Matrix chain multiplication (DP)",
+    "Edit distance (DP)","Rod cutting (DP)","Subset sum (DP)","N-Queens (backtracking)","Sudoku solver (backtracking)",
+    "Rat in a maze (backtracking)","Permutations (backtracking)","Combinations (backtracking)","Knight's tour","Graph coloring"
+  ]},
+  {cls:"lv14", label:"Level 14 — Systems & capstone projects", sub:"OS concepts, sockets, threads, real mini-projects", programs:[
+    "Signal handling (SIGINT)","Process control (fork/exec)","Multithreading basics (pthreads)","Mutex and race condition demo","Producer-consumer problem",
+    "Socket programming basics (TCP)","TCP client-server chat","Memory-mapped file (mmap)","Build your own printf","Build your own malloc",
+    "Mini shell (command parser)","Bank account system","Library management system","Student management with file I/O","Tic-tac-toe (2-player)"
+  ]}
+];
+let idx=1;const LV=[];
+LEVELS.forEach((l,i)=>{l.i=i;l.items=l.programs.map(t=>{LV[idx]=i;return[idx++,t]})});
+const TOTAL=idx-1,KEY='c_tracker_v3',$=id=>document.getElementById(id);
+const NAME=[];LEVELS.forEach(l=>l.items.forEach(([n,t])=>NAME[n]=t));
+let done=new Set(),cur=1,log={},filter='all',open=new Set();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){done=new Set(d.done);cur=d.cur;log=cleanLog(d.log)}}catch(e){}
+open.add(cur?LV[cur]:0);
+function cleanLog(o){const r={};if(o&&typeof o==='object')for(const k in o)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isInteger(o[k])&&o[k]>0)r[k]=o[k];return r}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:[...done],cur,log}))}catch(e){}};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function streaks(){
+  const days=Object.keys(log).sort();let best=0,run=0,prev=null;
+  for(const k of days){run=prev&&Math.round((new Date(k)-new Date(prev))/864e5)===1?run+1:1;best=Math.max(best,run);prev=k}
+  const d=new Date(),t=log[dk(d)]||0;if(!t)d.setDate(d.getDate()-1);
+  let c=0;while(log[dk(d)]){c++;d.setDate(d.getDate()-1)}
+  return{c,best,t};
+}
+const hue=n=>LV[n]*26;
+function nextFrom(n){while(n<=TOTAL&&done.has(n))n++;return n<=TOTAL?n:null}
+function toggle(n){
+  if(done.has(n)){done.delete(n);if(!cur||n<cur)cur=n;const k=dk(new Date());if(log[k]&&!--log[k])delete log[k]}
+  else{done.add(n);if(n===cur)cur=nextFrom(cur+1);const k=dk(new Date());log[k]=(log[k]||0)+1}
+  save();draw();
+}
+function drawTop(){
+  const d=done.size;
+  $('sub').innerHTML=`<b>${d}</b> done, <b>${TOTAL-d}</b> to go (${(d/TOTAL*100).toFixed(1)}%)`;
+  const S=streaks(),pl=(n,w)=>`${w}${n===1?'':'s'}`;
+  $('streak').innerHTML=`<span class="st${S.c?' on':''}"><b>${S.c}</b> ${pl(S.c,'day')} streak</span><span class="st"><b>${S.best}</b> ${pl(S.best,'day')} best</span><span class="st"><b>${S.t}</b> done today</span>`
+    +(S.c&&!S.t?'Finish one program today to keep your streak.':!S.c?'Mark a program done to start a streak.':'');
+  $('next').innerHTML=cur
+    ?`<div><small>Up next: program ${cur} of ${TOTAL}, ${LEVELS[LV[cur]].label}</small><h2>${NAME[cur]}</h2></div><button class="go" data-done="${cur}">Mark as done</button>`
+    :`<div><h2>All ${TOTAL} programs done.</h2><small>Nicely finished. Pick any program below to review it.</small></div>`;
+  $('map').innerHTML=Array.from({length:TOTAL},(_,k)=>{const n=k+1;
+    return `<button class="m${done.has(n)?' d':''}${n===cur?' c':''}" style="--h:${hue(n)}" data-jump="${n}" title="${n}. ${NAME[n]}" aria-label="${n}. ${NAME[n]}${done.has(n)?', done':''}"></button>`}).join('');
+}
+function drawList(){
+  const q=$('q').value.toLowerCase().trim(),force=q||filter!=='all';
+  const out=LEVELS.map(l=>{
+    const its=l.items.filter(([n,t])=>(!q||t.toLowerCase().includes(q)||String(n)===q)&&(filter==='all'||(filter==='done')===done.has(n)));
+    if(!its.length)return'';
+    const dn=l.items.filter(([n])=>done.has(n)).length,tot=l.items.length,o=force||open.has(l.i);
+    return `<section class="lv" style="--h:${l.i*26}"><button class="lh" data-lv="${l.i}" aria-expanded="${o}"><span class="lt"><b>${l.label}</b><small>${l.sub}</small></span><span class="lm">${dn}/${tot}</span><span class="bar"><i style="width:${dn/tot*100}%"></i></span><span class="chev"></span></button>`
+      +`<div class="grid"${o?'':' hidden'}>${its.map(([n,t])=>`<button class="it${done.has(n)?' done':''}${n===cur?' cur':''}" id="p${n}" role="checkbox" aria-checked="${done.has(n)}" data-n="${n}"><span class="n">${n}</span><span class="t">${t}</span><span class="ck"></span></button>`).join('')}</div></section>`;
+  }).join('');
+  $('cont').innerHTML=out||'<p class="empty">No programs match. Clear the search or change the filter.</p>';
+}
+const draw=()=>{drawTop();drawList()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.done)toggle(+t.dataset.done);
+  else if(t.dataset.n)toggle(+t.dataset.n);
+  else if(t.dataset.lv){const i=+t.dataset.lv;open.has(i)?open.delete(i):open.add(i);drawList()}
+  else if(t.dataset.f){filter=t.dataset.f;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===t));drawList()}
+  else if(t.dataset.jump){const n=+t.dataset.jump;$('q').value='';filter='all';
+    document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='all'));
+    open.add(LV[n]);drawList();const el=$('p'+n);el.scrollIntoView({block:'center'});el.classList.add('flash');el.focus({preventScroll:true})}
+});
+$('q').addEventListener('input',drawList);
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({done:[...done],cur,log})],{type:'application/json'}));a.download='c-tracker-progress.json';a.click();URL.revokeObjectURL(a.href)};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.done))throw 0;
+    if(!confirm('Replace your current progress with this file?'))return;
+    done=new Set(d.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL));cur=nextFrom(1);log=cleanLog(d.log);save();draw()}
+  catch(err){alert('That file is not a valid progress export.')}e.target.value=''};
+$('rst').onclick=()=>{if(!confirm('Reset all progress? This cannot be undone.'))return;done=new Set();cur=1;log={};save();draw()};
+draw();
+</script>
+</body>
+</html>
